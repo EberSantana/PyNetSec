@@ -19,7 +19,7 @@ import { DEFAULT_SANDBOX_FILES } from './data/sandboxDefaults';
 import { STUDY_LESSONS, getLessonForMissionId } from './data/studyLessons';
 import { registrarMissao } from './services/appsScriptClient';
 import { loadSession, resetAllProgress, saveSession } from './services/storage';
-import { lerAlunoPortal } from './services/portal';
+import { ehProfessor, lerAlunoPortal } from './services/portal';
 import {
   AppView,
   CircuitId,
@@ -81,7 +81,7 @@ export default function App() {
 
   const isMissionUnlocked = useCallback(
     (mission: Mission): boolean => {
-      if (session.freeNavigationMode) return true;
+      if (ehProfessor() && session.freeNavigationMode) return true;
       if (mission.order === 1) return true;
       if (session.completedMissions[mission.id]) return true;
       const prev = MISSIONS.find((m) => m.order === mission.order - 1);

@@ -41,3 +41,8 @@ export function recarregarQuandoPerfilMudar(idAtual: string | null): void {
     if (e.key === 'perfil:aluno') confere();
   });
 }
+
+/** Professor: abriu com ?professor e não está logado como aluno. Aluno nunca vê Sheets nem Modo Livre. */
+export function ehProfessor(): boolean {
+  return MODO_PROFESSOR && !lerAlunoPortal();
+}
