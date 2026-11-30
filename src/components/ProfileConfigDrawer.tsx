@@ -12,6 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import { DEFENSE_THEORY_MISSIONS } from '../data/infoSecData';
+import { ehProfessor } from '../services/portal';
 import { APPS_SCRIPT_CODE_GS, SHEET_HEADERS } from '../data/missions';
 import { testarConexaoAppsScript } from '../services/appsScriptClient';
 import { DefenseMissionCompletion, StudentProfile } from '../types/ctf';
@@ -48,7 +49,8 @@ export function ProfileConfigDrawer({
   onOpenBadges,
   onClose,
 }: ProfileConfigDrawerProps) {
-  const [tab, setTab] = useState<'profile' | 'sheets'>(initialTab);
+  const professor = ehProfessor();
+  const [tab, setTab] = useState<'profile' | 'sheets'>(professor ? initialTab : 'profile');
   const [aluno, setAluno] = useState(profile.aluno);
   const [turma, setTurma] = useState(profile.turma);
   const [urlInput, setUrlInput] = useState(appsScriptUrl);
@@ -157,6 +159,7 @@ export function ProfileConfigDrawer({
               <User className="h-3.5 w-3.5" />
               Perfil do Aluno
             </button>
+            {professor && (
             <button
               type="button"
               onClick={() => setTab('sheets')}
@@ -169,6 +172,7 @@ export function ProfileConfigDrawer({
               <Database className="h-3.5 w-3.5" />
               Google Sheets (Professor)
             </button>
+          )}
           </div>
         </div>
 
@@ -180,7 +184,7 @@ export function ProfileConfigDrawer({
             </div>
           )}
 
-          {tab === 'profile' ? (
+          {tab === 'profile' || !professor ? (
             <div className="space-y-6">
               <form onSubmit={handleSaveStudent} className="space-y-4">
                 <div>
@@ -274,8 +278,9 @@ export function ProfileConfigDrawer({
                 </div>
               </div>
 
-              {/* Teacher Free Navigation Mode */}
-              <div className="flex items-start justify-between gap-4 rounded-xl border border-slate-800 bg-[#071225] p-4">
+              {/* Modo Livre: só o professor */}
+              {professor && (
+<div className="flex items-start justify-between gap-4 rounded-xl border border-slate-800 bg-[#071225] p-4">
                 <div>
                   <p className="text-sm font-semibold text-slate-100">
                     Modo Livre (Professor / Demonstração)
@@ -303,6 +308,7 @@ export function ProfileConfigDrawer({
                   />
                 </button>
               </div>
+              )}
 
               {/* Reset Session */}
               <div className="rounded-xl border border-slate-800 bg-[#071225] p-4">

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { ehProfessor } from '../services/portal';
 import {
   ArrowRight,
   BookOpen,
@@ -338,6 +339,7 @@ export function HubView({
             </p>
           </div>
 
+          {ehProfessor() && (
           <button
             type="button"
             onClick={() => onToggleFreeNavigation(!freeNavigationMode)}
@@ -359,6 +361,7 @@ export function HubView({
               </>
             )}
           </button>
+          )}
         </div>
 
         {/* 5 Circuit Selector Cards */}
