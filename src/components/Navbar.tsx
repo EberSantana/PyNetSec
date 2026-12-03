@@ -1,5 +1,6 @@
 import { AppView, StudentProfile } from '../types/ctf';
 import logoHub from '../assets/logo-hub-escuro.png';
+import logoHubClaro from '../assets/logo-hub.png';
 
 interface NavbarProps {
   activeView: AppView;
@@ -36,7 +37,8 @@ export function Navbar({ activeView, onNavigate, profile, completedCount, totalM
     <header className="sticky top-0 z-30 border-b border-[#22324D] bg-[#0F1E36]/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-[1440px] items-center gap-2 px-3 py-2.5 sm:gap-3 sm:px-6 lg:px-8">
         <a href={URL_PORTAL} aria-label="Trilha Rali HUB, página inicial" className={`shrink-0 rounded-lg ${foco}`}>
-          <img src={logoHub} alt="Trilha Rali HUB" className="h-9 w-auto sm:h-11" />
+          <img src={logoHub} alt="Trilha Rali HUB" className="logo-esc h-9 w-auto sm:h-11" />
+          <img src={logoHubClaro} alt="" aria-hidden className="logo-cla hidden h-9 w-auto sm:h-11" />
         </a>
         <nav aria-label="Você está em" className="hidden min-w-0 items-center gap-1.5 text-[15px] font-semibold text-[#B8C4D6] md:flex">
           <span aria-hidden>›</span>

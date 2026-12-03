@@ -79,3 +79,43 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* ===== Cores do portal: o aluno escolhe o tema em Ajustes (aparencia.js) e o app acompanha =====
+   Sem tema ativo (data-a11y-pintar ausente), nada muda: continua o visual escuro padrão. */
+html[data-a11y-pintar]{
+  --color-slate-50:var(--ink);--color-slate-100:var(--ink);--color-slate-200:var(--ink);
+  --color-slate-300:var(--ink-2);--color-slate-400:var(--muted);--color-slate-500:var(--muted);
+  --color-slate-600:color-mix(in srgb,var(--muted) 45%,var(--line));--color-slate-700:var(--line);
+  --color-slate-800:color-mix(in srgb,var(--line) 70%,var(--panel));--color-slate-900:var(--panel);--color-slate-950:var(--bg);
+  --color-obsidian:var(--bg);--color-terminal:color-mix(in srgb,var(--bg) 78%,#000);--color-panel:var(--panel);
+  --color-panel-elevated:color-mix(in srgb,var(--panel) 88%,var(--ink));
+  --color-neon-cyan:var(--accent);--color-neon-emerald:var(--ok);--color-neon-crimson:var(--bad);--color-neon-amber:var(--warn);
+  --color-cyan-400:var(--accent);--color-cyan-500:var(--accent);--color-cyan-600:color-mix(in srgb,var(--accent) 85%,#000);
+  --color-cyan-700:color-mix(in srgb,var(--accent) 70%,#000);--color-cyan-800:color-mix(in srgb,var(--accent) 50%,var(--panel));
+  --color-cyan-900:color-mix(in srgb,var(--accent) 32%,var(--panel));--color-cyan-950:color-mix(in srgb,var(--accent) 16%,var(--panel));
+  --color-cyan-50:var(--accent);--color-cyan-100:var(--accent);--color-cyan-200:var(--accent);--color-cyan-300:var(--accent);
+}
+html[data-a11y-pintar][data-a11y-esq=escuro]{
+  --color-cyan-100:color-mix(in srgb,var(--accent) 35%,#fff);--color-cyan-200:color-mix(in srgb,var(--accent) 55%,#fff);--color-cyan-300:color-mix(in srgb,var(--accent) 75%,#fff);
+}
+html[data-a11y-pintar] body{background:var(--bg);color:var(--ink)}
+html[data-a11y-pintar]{background-color:var(--bg);color:var(--ink)}
+html[data-a11y-pintar] [class*="bg-[#071225]"]{background-color:var(--bg)}
+html[data-a11y-pintar] [class*="bg-[#0F1E36]"]{background-color:var(--panel)}
+html[data-a11y-pintar] [class*="bg-[#050E1D]"],html[data-a11y-pintar] [class*="bg-[#0B111E]"],html[data-a11y-pintar] [class*="bg-[#0D1322]"],html[data-a11y-pintar] [class*="bg-[#080C15]"],html[data-a11y-pintar] [class*="bg-[#0D1321]"]{background-color:color-mix(in srgb,var(--bg) 78%,#000)}
+html[data-a11y-pintar] [class*="bg-[#162033]"]{background-color:color-mix(in srgb,var(--panel) 88%,var(--ink))}
+html[data-a11y-pintar] [class*="text-[#05131C]"]{color:var(--accent-ink)}
+html[data-a11y-pintar] [class*="text-[#3BE37A]"]{color:var(--accent)}
+html[data-a11y-pintar] [class*="border-[#22324D]"]{border-color:var(--line)}
+html[data-a11y-pintar][data-a11y-esq=claro] .text-white{color:var(--ink)}
+html[data-a11y-pintar][data-a11y-esq=claro] .bg-cyan-400 .text-white,html[data-a11y-pintar][data-a11y-esq=claro] .bg-cyan-500 .text-white{color:var(--accent-ink)}
+
+html[data-a11y-pintar] [class*="text-[#F1F5F9]"],html[data-a11y-pintar] [class*="text-[#E6EDF5]"]{color:var(--ink)}
+html[data-a11y-pintar] [class*="text-[#B8C4D6]"]{color:var(--ink-2)}
+html[data-a11y-pintar] [class*="text-[#8C9BB0]"]{color:var(--muted)}
+html[data-a11y-pintar] .logo-cla{display:none}
+html[data-a11y-pintar][data-a11y-esq=claro] .logo-esc{display:none}
+html[data-a11y-pintar][data-a11y-esq=claro] .logo-cla{display:block}
+/* No tema claro, os tons pastel (100 a 400) viram tons escuros para ter contraste sobre fundo claro */
+html[data-a11y-pintar][data-a11y-esq=claro]{--color-amber-100:#B45309;--color-amber-200:#B45309;--color-amber-300:#B45309;--color-amber-400:#B45309;--color-yellow-100:#A16207;--color-yellow-200:#A16207;--color-yellow-300:#A16207;--color-yellow-400:#A16207;--color-orange-100:#C2410C;--color-orange-200:#C2410C;--color-orange-300:#C2410C;--color-orange-400:#C2410C;--color-emerald-100:#047857;--color-emerald-200:#047857;--color-emerald-300:#047857;--color-emerald-400:#047857;--color-green-100:#15803D;--color-green-200:#15803D;--color-green-300:#15803D;--color-green-400:#15803D;--color-teal-100:#0F766E;--color-teal-200:#0F766E;--color-teal-300:#0F766E;--color-teal-400:#0F766E;--color-rose-100:#BE123C;--color-rose-200:#BE123C;--color-rose-300:#BE123C;--color-rose-400:#BE123C;--color-red-100:#B91C1C;--color-red-200:#B91C1C;--color-red-300:#B91C1C;--color-red-400:#B91C1C;--color-sky-100:#0369A1;--color-sky-200:#0369A1;--color-sky-300:#0369A1;--color-sky-400:#0369A1;--color-blue-100:#1D4ED8;--color-blue-200:#1D4ED8;--color-blue-300:#1D4ED8;--color-blue-400:#1D4ED8;--color-indigo-100:#4338CA;--color-indigo-200:#4338CA;--color-indigo-300:#4338CA;--color-indigo-400:#4338CA;--color-violet-100:#6D28D9;--color-violet-200:#6D28D9;--color-violet-300:#6D28D9;--color-violet-400:#6D28D9;--color-purple-100:#7E22CE;--color-purple-200:#7E22CE;--color-purple-300:#7E22CE;--color-purple-400:#7E22CE;--color-fuchsia-100:#A21CAF;--color-fuchsia-200:#A21CAF;--color-fuchsia-300:#A21CAF;--color-fuchsia-400:#A21CAF;--color-lime-100:#4D7C0F;--color-lime-200:#4D7C0F;--color-lime-300:#4D7C0F;--color-lime-400:#4D7C0F}
+html[data-a11y-pintar] [class*="bg-[#0E3A27]"]{background-color:var(--accent-soft)}
